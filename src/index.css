@@ -497,6 +497,32 @@
   overflow-wrap: anywhere;
 }
 
+/*
+ * The claim's reading. The swatch is data, not a palette ink: it is one
+ * aria-hidden mark derived from the claim (rung, drift, lease) and it never
+ * carries text, so the palette rule — every ink is measured — still holds.
+ */
+.desk__reading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.desk__swatch {
+  display: block;
+  width: 2.5rem;
+  height: 0.55rem;
+  border: 1px solid var(--le-line);
+  background: var(--le-panel-2);
+}
+
+.desk__colour {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--le-smoke-dim);
+}
+
 .facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

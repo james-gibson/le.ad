@@ -1,3 +1,4 @@
+import { deskColour } from '../lib/colour'
 import { LEASE_MS, remaining as remainingOf, RUNGS, type Desk, type DeskId } from '../lib/desk'
 import { Badge, Row } from '../ui/parts'
 import { Button } from '../ui/controls'
@@ -15,6 +16,10 @@ function clock(ms: number): string {
  * The lamp is the state: dark while the desk is empty, lit while it is held.
  * Everything else — the id, the plan, the facts — is furniture and stays put,
  * so a reader finds their own desk in the same place every time.
+ *
+ * The swatch is the claim's reading: rung, distance and lease position as RGB
+ * (`src/lib/colour.ts`). It is data, not ink — a single aria-hidden mark, with
+ * the hex printed beside it, never a colour that carries text.
  */
 export function DeskCard({
   desk,
@@ -39,10 +44,15 @@ export function DeskCard({
   const held = desk.holder !== null
   const left = remainingOf(desk, now)
   const pct = held ? Math.max(0, Math.min(100, (left / LEASE_MS) * 100)) : 0
+  const colour = deskColour(desk, now)
   const id = `desk-${desk.id}`
 
   return (
-    <article className={`desk ${held ? 'desk--held' : 'desk--empty'}`} aria-labelledby={id}>
+    <article
+      className={`desk ${held ? 'desk--held' : 'desk--empty'}`}
+      aria-labelledby={id}
+      data-colour={colour?.hex ?? ''}
+    >
       <header className="desk__head">
         <h3 className="desk__id" id={id}>
           {desk.id}
@@ -61,6 +71,16 @@ export function DeskCard({
       {held && desk.holder ? (
         <>
           <p className="desk__seed">{desk.holder.seed}</p>
+          {colour ? (
+            <p className="desk__reading">
+              <span
+                className="desk__swatch"
+                style={{ background: colour.css }}
+                aria-hidden="true"
+              />
+              <code className="desk__colour">{colour.hex}</code>
+            </p>
+          ) : null}
           <dl className="facts">
             <div className="facts__pair">
               <dt>surface</dt>

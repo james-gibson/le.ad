@@ -71,6 +71,15 @@ still unmistakably hot pink and clears 4.5:1 on every ground.
 That is the whole trick, and it is why the palette is measured: the accent did not get weaker,
 it got **assigned**. The sharp colour is in the places where area does the work.
 
+## The one reading
+
+There is a single exception, and it is not an ink: a held desk paints a swatch of the claim's
+reading (`src/lib/colour.ts`). That colour is derived from the claim — rung, distance, lease
+position — so it cannot be a token, and it is never allowed to carry text or act as a ground.
+It appears as one `aria-hidden` mark with its hex printed beside it in `smoke-dim`, which is
+measured like every other ink. A colour that is a *reading* is data; a colour that is a
+*paint* is still in the file.
+
 ## What the gate does
 
 `scripts/contrast.mjs` reads `src/lib/palette.json` and:

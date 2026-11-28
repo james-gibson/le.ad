@@ -13,7 +13,8 @@ export function SiteFooter() {
           <code>
             {import.meta.env.BASE_URL}ad/{SITE.action.desk}/
           </code>{' '}
-          <span className="footer__cta-dim">·</span> <code>web+desk:{SITE.action.desk}</code>
+          <span className="footer__cta-dim">·</span>{' '}
+          <code title="opens in an installed Chromium app">web+desk:{SITE.action.desk}</code>
         </p>
         <p className="footer__line">
           <span className="footer__key">le.ad</span> — an empty hot desk. Six desks, one claim

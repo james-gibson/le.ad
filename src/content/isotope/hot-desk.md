@@ -72,6 +72,36 @@ That scenario is the whole isotope. Everything else is what keeps it honest: ref
 change nothing, a record that is identical for identical claims, and a link that is a ticket
 with an expiry rather than a key.
 
+## The colour of a claim
+
+A claim is four facts and a clock, and three of those quantities *turn*: the rung it stands
+on, the distance it declares, and where it is in its lease. Each turn is reduced to one byte,
+so the reading is RGB and a claim can be checked by eye:
+
+```text
+red     rung / 6                    one sixth of a turn per rung
+green   distance / that rung's max  a fraction of the ceiling it declared
+blue    position in the lease       resets on heartbeat, absent when swept
+```
+
+A claim at rung 2 with a distance of 31 reads `#558400` at the moment it is issued. Halfway
+through the lease the blue channel is half a turn; a heartbeat puts it back to zero; a desk
+whose lease has run out has no colour at all. That last one is the isotope, rendered: silence
+is not a state, so a stale holder cannot be painted.
+
+The surface is **not** in the colour, and neither is the desk id. A claim declared from
+`base`, `desk` or `relay` — or arriving by `/ad/ad-03/`, `#desk=ad-03` or `web+desk:ad-03` —
+is the same claim and must produce the same swatch. That is what makes the colour a test of
+addressing rather than decoration: the claim is stored in the browser, so the colour is the
+one thing a reader can compare across routes.
+
+`npm run check:colour` executes the mapping and the three addresses (reading the shipped
+manifest, not a copy of it): 32 assertions, including the pre-rendered page, so the library
+and the desk on the page cannot disagree.
+
+The colour is a reading, not the isotope id. The id above is still the feature's, derived by
+the canon; the colour changes with the clock and is expected to.
+
 ## The reference implementation
 
 `src/lib/desk.ts` is the state machine, and it is pure: every decision is a function of

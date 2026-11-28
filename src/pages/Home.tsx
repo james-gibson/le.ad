@@ -83,7 +83,11 @@ export function Home({ address }: { address?: string }) {
       const addressedByHash = readAddress(hash)
       if (addressedByHash) {
         adopt(addressedByHash)
-        window.history.replaceState(null, '', window.location.pathname)
+        // An address belongs on its page route. The title, the <h1> and the
+        // arrival label all follow from the `address` prop, and the page form
+        // is the same offer with a real 200 and a real title behind it. Leaving
+        // the fragment in place made the page say "handoff" for an address.
+        navigate(`/ad/${addressedByHash}`, { replace: true })
       }
       return
     }
@@ -106,7 +110,7 @@ export function Home({ address }: { address?: string }) {
       setArrival(`refused — ${REFUSAL[outcome.reason]}`)
     }
     window.history.replaceState(null, '', window.location.pathname)
-  }, [adopt])
+  }, [adopt, navigate])
 
   useEffect(() => {
     applyHandoff()

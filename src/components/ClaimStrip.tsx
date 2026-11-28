@@ -183,7 +183,7 @@ export function ClaimStrip({
           <span className="address__sep" aria-hidden="true">
             ·
           </span>
-          <code className="address__code">web+desk:{target}</code>
+          <code className="address__code" title="opens in an installed Chromium app">web+desk:{target}</code>
         </p>
       ) : null}
 
